@@ -1,5 +1,7 @@
 # Smart Tooltip for Unity
 
+[![openupm](https://img.shields.io/npm/v/com.pattarapol.smart-tooltip?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.pattarapol.smart-tooltip/)
+
 Tooltips that point at things in your game. A button, a sprite, a 3D character, a spot on the ground. The screen dims, a hole opens around the target, and a bubble with an arrow explains what to do.
 
 Works in 2D and 3D, with any camera. Tested in the Built-in render pipeline. URP and HDRP should work too, because the overlay only uses a plain UI shader, but they are not tested yet. Free and open source (MIT).
@@ -24,19 +26,48 @@ Works in 2D and 3D, with any camera. Tested in the Built-in render pipeline. URP
 
 Needs **Unity 2022.3** or newer.
 
+### From OpenUPM (recommended)
+
+Smart Tooltip is on [OpenUPM](https://openupm.com/packages/com.pattarapol.smart-tooltip/). You get normal version updates in the Package Manager.
+
+If you have the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html), run this in your project folder.
+
+```bash
+openupm add com.pattarapol.smart-tooltip
+```
+
+Without the CLI, add the registry yourself.
+
+1. Open **Edit → Project Settings → Package Manager**.
+2. Add a scoped registry with name `package.openupm.com`, URL `https://package.openupm.com` and scope `com.pattarapol.smart-tooltip`, then press **Save**.
+3. Open **Window → Package Manager**, switch the list to **My Registries**, and install **Smart Tooltip**.
+
+Or put the same thing straight into `Packages/manifest.json`.
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.pattarapol.smart-tooltip"]
+    }
+  ],
+  "dependencies": {
+    "com.pattarapol.smart-tooltip": "0.1.0"
+  }
+}
+```
+
+### From a git URL
+
 In Unity, open **Window → Package Manager → + → Add package from git URL…** and paste this.
 
 ```
-https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip
+https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.0
 ```
 
-To lock a version, add a tag at the end, for example `#v0.1.0`.
-
-Or add it to `Packages/manifest.json` yourself.
-
-```json
-"com.pattarapol.smart-tooltip": "https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.0"
-```
+The `#v0.1.0` at the end locks the version. Leave it out to always get the latest code on `main`. Git URLs don't get update notices in the Package Manager.
 
 Your scene needs an **EventSystem** (Unity adds one when you create any UI). Without it, the overlay can't block or detect taps.
 

@@ -1,18 +1,28 @@
 # Smart Tooltip
 
+[![openupm](https://img.shields.io/npm/v/com.pattarapol.smart-tooltip?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.pattarapol.smart-tooltip/)
+
 Rule-driven tooltips and highlights for Unity. Tag anything (a UI button, a 2D sprite, a 3D mesh) with an id, describe when a tip should appear, and let the director pick what to show.
 
 > Status is early. Rules, targets, the overlay and the director work.
 
 ## Install
 
-In the Package Manager, choose **Add package from git URL…** and paste this.
-
-```
-https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip
-```
-
 Requires Unity 2022.3 or newer.
+
+From [OpenUPM](https://openupm.com/packages/com.pattarapol.smart-tooltip/), with the OpenUPM CLI.
+
+```bash
+openupm add com.pattarapol.smart-tooltip
+```
+
+Or in the Package Manager, choose **Add package from git URL…** and paste this.
+
+```
+https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.0
+```
+
+The full install guide, including setting up the registry without the CLI, is in the [repo README](https://github.com/MidasCE/unity-smart-tooltip#install).
 
 ## Quick start
 
