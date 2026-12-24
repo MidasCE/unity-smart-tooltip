@@ -18,7 +18,7 @@ Works in 2D and 3D, with any camera. Tested in the Built-in render pipeline. URP
 * **A director runs it for you.** Call `Check()` when something happens. It waits for the UI to settle, moves on when the player has done what the tip asked, and pauses during cutscenes.
 * **No art needed.** The default bubble is drawn in code. Bring your own prefab when you want your own look.
 
-> Status is early (0.1.0). The rules, targets, overlay and director all work and are tested.
+> Status is early (0.1.1). The rules, targets, overlay and director all work and are tested.
 
 ---
 
@@ -54,7 +54,7 @@ Or put the same thing straight into `Packages/manifest.json`.
     }
   ],
   "dependencies": {
-    "com.pattarapol.smart-tooltip": "0.1.0"
+    "com.pattarapol.smart-tooltip": "0.1.1"
   }
 }
 ```
@@ -64,10 +64,10 @@ Or put the same thing straight into `Packages/manifest.json`.
 In Unity, open **Window → Package Manager → + → Add package from git URL…** and paste this.
 
 ```
-https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.0
+https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.1
 ```
 
-The `#v0.1.0` at the end locks the version. Leave it out to always get the latest code on `main`. Git URLs don't get update notices in the Package Manager.
+The `#v0.1.1` at the end locks the version. Leave it out to always get the latest code on `main`. Git URLs don't get update notices in the Package Manager.
 
 Your scene needs an **EventSystem** (Unity adds one when you create any UI). Without it, the overlay can't block or detect taps.
 

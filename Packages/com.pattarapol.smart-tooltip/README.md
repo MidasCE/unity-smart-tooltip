@@ -19,7 +19,7 @@ openupm add com.pattarapol.smart-tooltip
 Or in the Package Manager, choose **Add package from git URL…** and paste this.
 
 ```
-https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.0
+https://github.com/MidasCE/unity-smart-tooltip.git?path=Packages/com.pattarapol.smart-tooltip#v0.1.1
 ```
 
 The full install guide, including setting up the registry without the CLI, is in the [repo README](https://github.com/MidasCE/unity-smart-tooltip#install).
