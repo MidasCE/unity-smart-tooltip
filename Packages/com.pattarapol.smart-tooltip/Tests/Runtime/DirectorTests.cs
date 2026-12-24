@@ -61,6 +61,17 @@ namespace SmartTooltip.Tests
             director.Overlay.OnPointerReleased(screenPoint);
         }
 
+        // Runs before the director, like a game script that checks in its own Update.
+        [DefaultExecutionOrder(-100)]
+        sealed class ChecksEveryFrame : MonoBehaviour
+        {
+            public TooltipDirector Director;
+
+            void Update() => Director.Check();
+        }
+
+        void CheckEveryFrame() => director.gameObject.AddComponent<ChecksEveryFrame>().Director = director;
+
         void CreateDirector(params TooltipRule[] rules)
         {
             director = TooltipDirector.Create(rules, context, progress);
@@ -87,6 +98,34 @@ namespace SmartTooltip.Tests
             Assert.AreEqual("high", director.Active?.Id);
             CollectionAssert.AreEqual(new[] { "start high" }, log);
             Assert.IsFalse(progress.HasSeen("high"), "showing is not seeing");
+        }
+
+        [UnityTest]
+        public IEnumerator CheckEveryFrame_StillShowsTips()
+        {
+            CreateDirector(Step("first", 0, priority: 1, doneWhen: Done), Step("second", 0));
+            CheckEveryFrame();
+            yield return Frames(3);
+            Assert.AreEqual("first", director.Active?.Id);
+
+            context.Set("done", true);
+            yield return Frames(3);
+            Assert.AreEqual("second", director.Active?.Id);
+        }
+
+        [UnityTest]
+        public IEnumerator CheckDuringHold_WaitsForBestTargetAgainAfterRelease()
+        {
+            CreateDirector(Step("best", 0, targetId: "missing", priority: 5), Step("fallback", 0));
+            CheckEveryFrame();
+            using (director.Hold())
+                yield return new WaitForSecondsRealtime(director.SettleTime + 0.1f);
+
+            yield return Frames(3);
+            Assert.IsNull(director.Active, "should wait for the best target again");
+
+            yield return new WaitForSecondsRealtime(director.SettleTime + 0.1f);
+            Assert.AreEqual("fallback", director.Active?.Id);
         }
 
         [UnityTest]

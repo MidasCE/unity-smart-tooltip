@@ -249,7 +249,7 @@ class GameContext : ITooltipContext
 
 ### Check
 
-`director.Check()` is safe to call as often as you like, from any event.
+`director.Check()` is safe to call as often as you like, from any event or even every frame.
 
 * Calls in the same frame become one check. It runs **next frame**, after new UI has laid itself out.
 * If the best tip's target isn't there yet, for example a panel that is still sliding in, it waits up to `SettleTime` (half a second). After that it shows the next best tip it can.
@@ -545,4 +545,4 @@ Curious how it works inside? Read [Docs/How It Works.md](Docs/How%20It%20Works.m
 
 ## License
 
-MIT. See [LICENSE.md](Packages/com.pattarapol.smart-tooltip/LICENSE.md).
+MIT. See [LICENSE.md](LICENSE.md).

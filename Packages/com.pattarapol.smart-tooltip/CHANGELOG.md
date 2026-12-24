@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-12-24
+
+### Fixed
+- Tips now show when a game calls `TooltipDirector.Check()` every frame. Before, each call could restart the one frame wait, so the check never ran.
+- A check made during a hold no longer uses up the settle time. The full wait starts when the last hold is released.
+
 ## [0.1.0] - 2026-11-07
 
 ### Added

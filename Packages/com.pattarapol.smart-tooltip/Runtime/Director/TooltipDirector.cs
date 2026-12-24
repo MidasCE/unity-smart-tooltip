@@ -68,10 +68,12 @@ namespace SmartTooltip
         /// <summary>Safe to call often. Calls in the same frame become one check, run next frame after the UI has laid out.</summary>
         public void Check()
         {
-            if (!pending)
-                settleEnd = Time.unscaledTime + SettleTime;
+            // Restarting the wait here would starve a game that calls this every frame.
+            if (pending)
+                return;
             pending = true;
             requestFrame = Time.frameCount;
+            settleEnd = Time.unscaledTime + SettleTime;
         }
 
         /// <summary>
@@ -102,8 +104,11 @@ namespace SmartTooltip
         void Release()
         {
             holds--;
-            if (holds == 0)
-                Check();
+            if (holds > 0)
+                return;
+            // A check left over from during the hold has an old wait, so start a new one.
+            pending = false;
+            Check();
         }
 
         void Awake() => SceneManager.sceneLoaded += OnSceneLoaded;

@@ -471,19 +471,19 @@ It depends on interfaces, not on concrete classes. The context is an `ITooltipCo
 |---|---|
 | `active` | the rule showing now, or null |
 | `pending` | a check is waiting to run |
-| `requestFrame` | the frame `Check` was last called in |
+| `requestFrame` | the frame the pending check was first asked for |
 | `settleEnd` | when to stop waiting for the best target |
 | `holds` | how many holds are open |
 | `readyAt` | for each rule id, when its cooldown ends. In memory only. |
 
 ### Check is a request, not a call
 
-`Check()` only sets `pending = true` and remembers the frame. `Update` runs the real check once `Time.frameCount > requestFrame`. That gives two things for free.
+`Check()` sets `pending = true` and remembers the frame. If a check is already pending it does nothing. `Update` runs the real check once `Time.frameCount > requestFrame`. That gives two things for free.
 
 - Ten `Check()` calls in one frame cost one evaluation.
 - A button click that opens a panel is evaluated **next frame**, after uGUI has rebuilt the layout at the end of the click frame.
 
-`settleEnd` is only set when a new check starts, not on every `Check()`. Otherwise a fast `PollInterval` would keep pushing the deadline back, and the fallback would never happen.
+`requestFrame` and `settleEnd` are only set when a new check starts, not on every `Check()`. Otherwise a game that calls `Check()` every frame would keep pushing them back. The check might never run, and the fallback would never happen.
 
 When nothing is pending, `Update` does almost nothing. It returns after two field checks, so an idle director costs close to zero.
 
@@ -536,7 +536,7 @@ Only `Completed` and `Dismissed` call `MarkShown` and start the cooldown. A tip 
 
 ### Holds
 
-`Hold()` adds one to `holds` and returns a small handle. The first hold calls `Stop()`. `Stop` ends the tip as `Completed` if its rule is already done, and as `Interrupted` if not. A tap that finishes a tip often opens a popup in the same frame, and the popup's hold would otherwise end a finished tip as `Interrupted`. Disposing the last one calls `Check()`. The stopped rule was never marked seen, so it is the first candidate again. Each handle only counts once, so disposing it twice is safe.
+`Hold()` adds one to `holds` and returns a small handle. The first hold calls `Stop()`. `Stop` ends the tip as `Completed` if its rule is already done, and as `Interrupted` if not. A tap that finishes a tip often opens a popup in the same frame, and the popup's hold would otherwise end a finished tip as `Interrupted`. Disposing the last one drops any check left over from during the hold and calls `Check()`, so the full settle time starts again. The stopped rule was never marked seen, so it is the first candidate again. Each handle only counts once, so disposing it twice is safe.
 
 ### Automatic checks
 
@@ -550,7 +550,7 @@ Only `Completed` and `Dismissed` call `MarkShown` and start the cooldown. A tip 
 |---|---|
 | EditMode (10) | numbers of any type in `Compare`, missing keys never match, `All`, `Any` and `Not`, priority then written order, rules that may not show are skipped, rules that are already done are skipped, show once vs repeatable, duplicate ids throw, a rule without `DoneWhen` is never done, cooldown default and negative cooldown throws |
 | PlayMode, overlay (11) | with real cameras, the cube rect, a target behind the camera on the right points right, a shape turned in depth fits tighter, `TryResolve` finds only on screen targets and `TryFind` also finds off screen ones, the hole and bubble sit above, the bubble flips below when there is no room, it follows a moving target, it sticks to the right edge, it points toward a target behind the camera, it hides with `TargetLost` when the target is disabled, a tap in the hole raises `TargetTapped` but a drag into it does not |
-| PlayMode, director (13) | checks in one frame become one and run next frame, a done tip is marked seen and the next one shows, leaving ends a tip as `Interrupted` and it comes back, a tip that may still show is kept, an outside tap dismisses, a tap on the target finishes a tip without `DoneWhen`, a tap does not finish a tip with `DoneWhen`, a lost target is not marked seen and shows again, nested holds interrupt and resume, a hold on a tip that is already done ends it as `Completed`, it waits for the best target then falls back, an off screen target starts only with `Exists`, a cooldown delays a repeatable tip |
+| PlayMode, director (15) | checks in one frame become one and run next frame, checking every frame still shows tips, a check during a hold waits for the best target again after release, a done tip is marked seen and the next one shows, leaving ends a tip as `Interrupted` and it comes back, a tip that may still show is kept, an outside tap dismisses, a tap on the target finishes a tip without `DoneWhen`, a tap does not finish a tip with `DoneWhen`, a lost target is not marked seen and shows again, nested holds interrupt and resume, a hold on a tip that is already done ends it as `Completed`, it waits for the best target then falls back, an off screen target starts only with `Exists`, a cooldown delays a repeatable tip |
 
 PlayMode tests save screenshots and a `results.txt` to `Logs/SmartTooltipTests` when run in the editor (not in batch mode). The tap tests call the overlay's press and release methods directly, because a test can't press a real mouse.
 
